@@ -3,7 +3,7 @@ WEBVTT
 00:00:00.850 --> 00:00:03.053
 A villa can look convincing from the pool.
 
-00:00:03.283 --> 00:00:05.773
+00:00:03.283 --> 00:00:05.774
 How much of it still holds up when you step inside?
 
 00:00:07.113 --> 00:00:10.966
@@ -18,63 +18,51 @@ The plan fixes the layout.
 00:00:16.263 --> 00:00:18.763
 The photographs show how those spaces meet.
 
-00:00:20.113 --> 00:00:23.528
+00:00:20.113 --> 00:00:23.526
 The agent writes Blender code and delivers an editable scene.
 
-00:00:23.758 --> 00:00:26.104
+00:00:23.756 --> 00:00:26.102
 This walk from the pool into the dining room
 
-00:00:26.104 --> 00:00:28.451
+00:00:26.102 --> 00:00:28.449
 comes from the project that Astra submitted.
 
-00:00:29.780 --> 00:00:33.799
-Now put the expert scene and the submission behind the same hidden camera.
+00:00:29.780 --> 00:00:33.654
+Each hidden camera looks at both the expert villa and the submitted scene.
 
-00:00:34.029 --> 00:00:35.516
-The chairs line up closely.
+00:00:33.884 --> 00:00:38.794
+As the camera changes, the four scores on the right track appearance and depth for that view.
 
-00:00:35.516 --> 00:00:38.766
-On the tabletop, the broad streak of light in the reference
+00:00:40.155 --> 00:00:42.637
+Now look inside individual regions.
 
-00:00:38.766 --> 00:00:40.859
-breaks into patches in the submission.
+00:00:42.867 --> 00:00:49.222
+The living room scores highly on surface distance. The dining chair and the pool ladder are harder to reconstruct.
 
-00:00:42.197 --> 00:00:44.149
-Three measures compare appearance.
-
-00:00:44.149 --> 00:00:46.733
-Depth tests the distance to visible surfaces.
-
-00:00:46.733 --> 00:00:50.236
-Surface distance checks selected regions in three dimensions.
-
-00:00:50.466 --> 00:00:53.497
-Astra scored fifty-nine point one seven on this villa.
-
-00:00:54.863 --> 00:00:58.296
+00:00:50.572 --> 00:00:54.003
 In the library, both coat racks stand in the target box.
 
-00:00:58.526 --> 00:01:01.149
+00:00:54.233 --> 00:00:56.876
 The reference has pegs halfway down the post.
 
-00:01:01.149 --> 00:01:03.131
+00:00:56.876 --> 00:00:58.873
 Astra puts its hooks near the top.
 
-00:01:03.131 --> 00:01:06.221
+00:00:58.873 --> 00:01:01.985
 This region earns just under eleven out of a hundred.
 
-00:01:07.572 --> 00:01:12.176
+00:01:03.322 --> 00:01:07.926
 Eighty tasks span six scales, from individual objects to city environments.
 
-00:01:12.406 --> 00:01:16.574
+00:01:08.156 --> 00:01:12.324
 Watch the expert references give way to six different agents’ submissions,
 
-00:01:16.574 --> 00:01:18.996
+00:01:12.324 --> 00:01:14.745
 each from the same camera as its reference.
 
-00:01:20.363 --> 00:01:24.583
+00:01:16.113 --> 00:01:20.331
 Explore the inputs, the submissions, and the evidence behind each score.
 
-00:01:24.813 --> 00:01:25.886
+00:01:20.561 --> 00:01:21.634
 AgentRecBench.
 
