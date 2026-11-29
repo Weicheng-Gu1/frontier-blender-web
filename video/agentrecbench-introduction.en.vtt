@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.850 --> 00:00:03.053
+A villa can look convincing from the pool.
+
+00:00:03.283 --> 00:00:05.773
+How much of it still holds up when you step inside?
+
+00:00:07.113 --> 00:00:10.966
+For this villa, the agent receives twenty-three calibrated views,
+
+00:00:10.966 --> 00:00:14.522
+thirteen technical drawings, and a production specification.
+
+00:00:14.752 --> 00:00:16.263
+The plan fixes the layout.
+
+00:00:16.263 --> 00:00:18.763
+The photographs show how those spaces meet.
+
+00:00:20.113 --> 00:00:23.528
+The agent writes Blender code and delivers an editable scene.
+
+00:00:23.758 --> 00:00:26.104
+This walk from the pool into the dining room
+
+00:00:26.104 --> 00:00:28.451
+comes from the project that Astra submitted.
+
+00:00:29.780 --> 00:00:33.799
+Now put the expert scene and the submission behind the same hidden camera.
+
+00:00:34.029 --> 00:00:35.516
+The chairs line up closely.
+
+00:00:35.516 --> 00:00:38.766
+On the tabletop, the broad streak of light in the reference
+
+00:00:38.766 --> 00:00:40.859
+breaks into patches in the submission.
+
+00:00:42.197 --> 00:00:44.149
+Three measures compare appearance.
+
+00:00:44.149 --> 00:00:46.733
+Depth tests the distance to visible surfaces.
+
+00:00:46.733 --> 00:00:50.236
+Surface distance checks selected regions in three dimensions.
+
+00:00:50.466 --> 00:00:53.497
+Astra scored fifty-nine point one seven on this villa.
+
+00:00:54.863 --> 00:00:58.296
+In the library, both coat racks stand in the target box.
+
+00:00:58.526 --> 00:01:01.149
+The reference has pegs halfway down the post.
+
+00:01:01.149 --> 00:01:03.131
+Astra puts its hooks near the top.
+
+00:01:03.131 --> 00:01:06.221
+This region earns just under eleven out of a hundred.
+
+00:01:07.572 --> 00:01:12.176
+Eighty tasks span six scales, from individual objects to city environments.
+
+00:01:12.406 --> 00:01:16.574
+Watch the expert references give way to six different agents’ submissions,
+
+00:01:16.574 --> 00:01:18.996
+each from the same camera as its reference.
+
+00:01:20.363 --> 00:01:24.583
+Explore the inputs, the submissions, and the evidence behind each score.
+
+00:01:24.813 --> 00:01:25.886
+AgentRecBench.
+
