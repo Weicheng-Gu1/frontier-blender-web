@@ -22,9 +22,10 @@ import CategoryFidelity from './components/CategoryFidelity.astro';
 <div className="hero-links"><a href={siteUrl('leaderboard/')}>Explore the results</a><a href={siteUrl('task/')}>Browse 80 tasks</a><a href={github}>GitHub</a></div>
 </header>
 
+<Wide><figure id="intro-film" className="blog-wide walkthrough"><video controls playsInline preload="none" poster={siteUrl('video/agentrecbench-introduction.webp')} width="1440" height="810" aria-label="AgentRecBench introduction in English"><source src={siteUrl('video/agentrecbench-introduction.mp4')} type="video/mp4"/><track kind="captions" srcLang="en" label="English" src={siteUrl('video/agentrecbench-introduction.en.vtt')}/>Your browser does not support embedded video. <a href={siteUrl('video/agentrecbench-introduction.mp4')}>Watch the introduction</a>.</video><figcaption>Inside AgentRecBench · From a villa floor plan to a scored Blender scene. English audio and captions.</figcaption></figure></Wide>
+
 <div id="results" className="section-anchor"></div>
 <Wide><div className="blog-wide leaderboard-feature"><ResultsTable/></div></Wide>
-<Wide><figure className="blog-wide walkthrough"><video controls playsInline preload="none" poster={siteUrl('video/villa-35.webp')} width="768" height="432" aria-label="77-second walkthrough of a supplied modern-villa reconstruction by GPT-6.2-Astra high"><source src={siteUrl('video/modern-villa-astra62-high.mp4')} type="video/mp4"/>Your browser does not support embedded video. <a href={siteUrl('video/modern-villa-astra62-high.mp4')}>Download the walkthrough</a>.</video><figcaption>Walk from the pool into the villa that GPT-6.2-Astra (high) built.</figcaption></figure></Wide>
 
 <ArticleNav/>
 
