@@ -33,9 +33,10 @@ function meanSegment(i:number){
  return points.join(' ');
 }
 ---
+<link rel="stylesheet" href={url("versioned/task-series.v1.css")}/><script is:inline defer src={url("versioned/task-series.v1.js")}></script>
 <section class="fidelity-explorer not-prose" data-cases={JSON.stringify(cases)} data-models={JSON.stringify(models)} aria-label="Interactive reconstruction comparison">
- <div class="explorer-heading"><div><span class="eyebrow">Reference fidelity across scales</span><h3>Recognizable is a beginning. Faithful is the test.</h3></div><p>Hover or focus a logo to change a prediction. Select a model below to compare it across all six categories.</p></div>
- <div class="model-legend" role="group" aria-label="Select model for all categories">{models.map((m,i)=><button type="button" data-all-model={i} style={"--series:"+m.color} aria-pressed="false"><img src={m.logo} width="20" height="20" alt=""/>{m.name}</button>)}<span class="scale-mean-key"><i></i>Mean</span></div>
+ <div class="explorer-heading"><div><span class="eyebrow">Reference fidelity across scales</span><h3>Recognizable is a beginning. Faithful is the test.</h3></div><p>Hover over a model line or choose a legend entry to compare its predictions across all six categories.</p></div>
+ <div class="model-legend" role="group" aria-label="Select model for all categories">{models.map((m,i)=><button type="button" data-all-model={i} style={"--series:"+m.color} aria-pressed="false"><span class="symbol-slot"></span>{m.name}</button>)}<span class="scale-mean-key"><i></i>Mean</span></div>
  <div class="fidelity-scroll" tabindex="0" role="region" aria-label="Six-category comparison; scroll horizontally on small screens">
   <div class="fidelity-matrix scale-matrix">
    {cases.map((c,i)=><div class="fidelity-column" data-category={i}>
@@ -50,7 +51,7 @@ function meanSegment(i:number){
       <polyline points={meanSegment(i)} />
      </svg>
      <span class="scale-mean-value" style={'bottom:'+means[i]+'%'} title={'Mean score '+means[i].toFixed(1)}>{means[i].toFixed(1)}</span>
-     {models.map((m,j)=><button type="button" class:list={['score-logo',{'is-selected':j===c.selected}]} style={'bottom:'+c.predictions[j].categoryScore+'%;left:'+slots[i][j]+'%;--series:'+m.color} data-model={j} data-slot={slots[i][j]} aria-pressed={j===c.selected?'true':'false'} aria-label={m.name+', '+c.label+', '+c.predictions[j].categoryScore.toFixed(2)} title={m.name+' · '+c.predictions[j].categoryScore.toFixed(2)}><img src={m.logo} width="18" height="18" alt=""/></button>)}
+     {models.map((m,j)=><button type="button" class:list={['score-logo',{'is-selected':j===c.selected}]} style={'bottom:'+c.predictions[j].categoryScore+'%;left:'+slots[i][j]+'%;--series:'+m.color} data-model={j} data-slot={slots[i][j]} aria-pressed={j===c.selected?'true':'false'} aria-label={m.name+', '+c.label+', '+c.predictions[j].categoryScore.toFixed(2)} title={m.name+' · '+c.predictions[j].categoryScore.toFixed(2)}><span class="symbol-slot"></span></button>)}
     </div>
     <button class="case-title" type="button" data-inspect={i}><span class="scale-heading">{categoryLines[c.category]}</span></button>
     <div class="image-label camera-label">Ground truth · {c.predictions[c.selected].view}</div>
@@ -59,7 +60,7 @@ function meanSegment(i:number){
    </div>)}
   </div>
  </div>
- <p class="explorer-note">Vertical position is the model’s category-average score (0–100); horizontal spacing separates logos. The purple line connects the means across {models.length} configurations. Example images illustrate one task per category.</p>
+ <p class="explorer-note">Each marker shows a model’s average score for one category (0–100). A solid line joins its six scores, and dashed lines lead to the corresponding predictions. The purple line connects the means across {models.length} configurations. Example images illustrate one task per category.</p>
  <div class="detail-heading"><h4 id="pair-title">{cases[0].title}</h4><span id="pair-model">{models[defaults[0]].name}</span><a id="pair-link" href={url(`task/${slugs[0]}/`)}>Task details</a></div>
  <div class="comparison-pair"><figure><img id="detail-gt" src={cases[0].predictions[defaults[0]].gt} alt={`Ground truth: ${titles[0]}`} width="768" height="576" loading="lazy"/><figcaption>Ground truth</figcaption></figure><figure><img id="detail-prediction" src={cases[0].predictions[defaults[0]].image} alt={`${models[defaults[0]].name}: ${titles[0]}`} width="768" height="576" loading="lazy"/><figcaption id="detail-caption">Prediction · task score {cases[0].predictions[defaults[0]].taskScore} · view {cases[0].predictions[defaults[0]].view}</figcaption></figure></div>
  <p class="explorer-note"><a href={url('reconstruction/provenance.json')}>Image provenance</a> · Each example uses one fixed camera for the reference and all {models.length} predictions.</p>
