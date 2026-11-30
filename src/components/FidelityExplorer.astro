@@ -33,7 +33,7 @@ function meanSegment(i:number){
  return points.join(' ');
 }
 ---
-<link rel="stylesheet" href={url("versioned/task-series.v1.css")}/><script is:inline defer src={url("versioned/task-series.v1.js")}></script>
+<link rel="stylesheet" href={url("versioned/task-series.v1.css?markers=2")}/><script is:inline defer src={url("versioned/task-series.v1.js")}></script>
 <section class="fidelity-explorer not-prose" data-cases={JSON.stringify(cases)} data-models={JSON.stringify(models)} aria-label="Interactive reconstruction comparison">
  <div class="explorer-heading"><div><span class="eyebrow">Reference fidelity across scales</span><h3>Recognizable is a beginning. Faithful is the test.</h3></div><p>Hover over a model line or choose a legend entry to compare its predictions across all six categories.</p></div>
  <div class="model-legend" role="group" aria-label="Select model for all categories">{models.map((m,i)=><button type="button" data-all-model={i} style={"--series:"+m.color} aria-pressed="false"><span class="symbol-slot"></span>{m.name}</button>)}<span class="scale-mean-key"><i></i>Mean</span></div>
@@ -78,12 +78,14 @@ document.querySelectorAll<HTMLElement>('.fidelity-explorer').forEach(root=>{
  };
  const columns=[...root.querySelectorAll<HTMLElement>('.fidelity-column')];
  function connect(col:HTMLElement) {
-  const panel=col.querySelector<HTMLElement>('.scale-preview')!, dot=col.querySelector<HTMLElement>('.score-logo.is-selected')!;
-  const box=col.getBoundingClientRect(),card=panel.getBoundingClientRect(),point=dot.getBoundingClientRect();
-  const startX=card.right-box.left-15, startY=card.bottom-box.top;
-  const rail=card.right-box.left+2, y=point.top-box.top+point.height/2, mid=point.left-box.left+point.width/2;
-  const x=mid+(rail>=mid?1:-1)*(dot.offsetWidth/2+2);
-  col.querySelector('.case-connector path')!.setAttribute('d',`M ${startX} ${startY} Q ${rail} ${startY} ${rail} ${startY+10} V ${y-5} Q ${rail} ${y} ${rail-5} ${y} H ${x}`);
+const card=col.querySelector('.scale-preview')!.getBoundingClientRect();
+ const marker=col.querySelector('.score-logo.is-selected')!.getBoundingClientRect();
+ const box=col.getBoundingClientRect();
+ const x=marker.left+marker.width/2-box.left, y=marker.top+marker.height/2-box.top;
+ const endX=card.left-box.left+card.width*(x<card.left-box.left+card.width/2?.73:.27);
+ const endY=card.bottom-box.top;
+ const length=Math.hypot(endX-x,endY-y)||1;
+ col.querySelector('.case-connector path')!.setAttribute('d',`M ${x+7*(endX-x)/length} ${y+7*(endY-y)/length} L ${endX} ${endY}`);
  }
  const observer=new ResizeObserver(()=>columns.forEach(connect));
  columns.forEach(col=>{observer.observe(col);observer.observe(col.querySelector('.scale-preview')!);connect(col)});
