@@ -83,10 +83,12 @@ const card=col.querySelector('.scale-preview')!.getBoundingClientRect();
  const box=col.getBoundingClientRect();
  const top=card.bottom-box.top, rail=card.right-box.left+2;
  const x=dot.left+dot.width/2-box.left, y=dot.top+dot.height/2-box.top;
- const rise=Math.min(Math.abs(rail-x)*0.55, Math.max(0,(y-top-10)*0.55));
- const bendY=y-rise, length=Math.hypot(rail-x,rise)||1;
- const gap=Math.min(7,length/2);
- col.querySelector('.case-connector path')!.setAttribute('d',`M ${card.right-box.left-15} ${top} Q ${rail} ${top} ${rail} ${top+10} V ${bendY} L ${x+gap*(rail-x)/length} ${y-gap*rise/length}`);
+ const dx=rail-x, space=Math.abs(dx), dir=Math.sign(dx);
+ const step=Math.min(16,space*.36,(y-top-10)*.24);
+ const chamfer=Math.min(10,space*.23,step*.75);
+ const tip=Math.min(5,step*.46);
+ const level=y-step;
+ col.querySelector('.case-connector path')!.setAttribute('d',`M ${card.right-box.left-15} ${top} Q ${rail} ${top} ${rail} ${top+10} V ${level-chamfer} l ${-dir*chamfer} ${chamfer} H ${x+dir*step} L ${x+dir*tip} ${y-tip}`);
  }
  const observer=new ResizeObserver(()=>columns.forEach(connect));
  columns.forEach(col=>{observer.observe(col);observer.observe(col.querySelector('.scale-preview')!);connect(col)});
