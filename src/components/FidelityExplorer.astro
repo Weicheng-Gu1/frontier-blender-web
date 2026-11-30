@@ -79,13 +79,14 @@ document.querySelectorAll<HTMLElement>('.fidelity-explorer').forEach(root=>{
  const columns=[...root.querySelectorAll<HTMLElement>('.fidelity-column')];
  function connect(col:HTMLElement) {
 const card=col.querySelector('.scale-preview')!.getBoundingClientRect();
- const marker=col.querySelector('.score-logo.is-selected')!.getBoundingClientRect();
+ const dot=col.querySelector('.score-logo.is-selected')!.getBoundingClientRect();
  const box=col.getBoundingClientRect();
- const x=marker.left+marker.width/2-box.left, y=marker.top+marker.height/2-box.top;
- const endX=card.left-box.left+card.width*(x<card.left-box.left+card.width/2?.73:.27);
- const endY=card.bottom-box.top;
- const length=Math.hypot(endX-x,endY-y)||1;
- col.querySelector('.case-connector path')!.setAttribute('d',`M ${x+7*(endX-x)/length} ${y+7*(endY-y)/length} L ${endX} ${endY}`);
+ const top=card.bottom-box.top, rail=card.right-box.left+2;
+ const x=dot.left+dot.width/2-box.left, y=dot.top+dot.height/2-box.top;
+ const rise=Math.min(Math.abs(rail-x)*0.55, Math.max(0,(y-top-10)*0.55));
+ const bendY=y-rise, length=Math.hypot(rail-x,rise)||1;
+ const gap=Math.min(7,length/2);
+ col.querySelector('.case-connector path')!.setAttribute('d',`M ${card.right-box.left-15} ${top} Q ${rail} ${top} ${rail} ${top+10} V ${bendY} L ${x+gap*(rail-x)/length} ${y-gap*rise/length}`);
  }
  const observer=new ResizeObserver(()=>columns.forEach(connect));
  columns.forEach(col=>{observer.observe(col);observer.observe(col.querySelector('.scale-preview')!);connect(col)});
