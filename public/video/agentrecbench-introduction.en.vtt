@@ -1,68 +1,47 @@
 WEBVTT
 
-00:00:00.850 --> 00:00:03.053
-A villa can look convincing from the pool.
+00:00:00.150 --> 00:00:04.876
+Can an agent faithfully reconstruct a scene from multi-view images and technical drawings?
 
-00:00:03.283 --> 00:00:05.774
-How much of it still holds up when you step inside?
+00:00:06.148 --> 00:00:13.140
+We introduce Agent Rec Bench, a benchmark for reconstructing editable Blender scenes against expert-built references.
 
-00:00:07.113 --> 00:00:10.966
-For this villa, the agent receives twenty-three calibrated views,
+00:00:14.398 --> 00:00:19.310
+Eighty tasks span six scales, from a single object to entire city environments.
 
-00:00:10.966 --> 00:00:14.522
-thirteen technical drawings, and a production specification.
+00:00:20.565 --> 00:00:26.069
+Each assignment tells the agent what to build. The specification gives dimensions and coordinates.
 
-00:00:14.752 --> 00:00:16.263
-The plan fixes the layout.
+00:00:26.299 --> 00:00:31.574
+Drawings constrain the layout. Calibrated photographs show what it looks like from known positions.
 
-00:00:16.263 --> 00:00:18.763
-The photographs show how those spaces meet.
+00:00:32.815 --> 00:00:38.393
+The deliverable is an editable Blender scene. Here is Astra’s submission, seen from the pool court.
 
-00:00:20.113 --> 00:00:23.526
-The agent writes Blender code and delivers an editable scene.
+00:00:39.648 --> 00:00:44.995
+Hidden cameras compare the submitted villa with the expert scene. Four scores follow each view.
 
-00:00:23.756 --> 00:00:26.102
-This walk from the pool into the dining room
+00:00:46.273 --> 00:00:53.421
+Surface distance measures selected regions in world coordinates. The living room and the pool ladder earn very different scores.
 
-00:00:26.102 --> 00:00:28.449
-comes from the project that Astra submitted.
+00:00:54.690 --> 00:01:01.754
+On the eighty-task leaderboard, six point two Astra ranks first. The scores shown here are averages across all tasks.
 
-00:00:29.780 --> 00:00:33.654
-Each hidden camera looks at both the expert villa and the submitted scene.
+00:01:03.023 --> 00:01:10.006
+Fidelity falls as scenes become more complex. The sharpest drop comes when separate objects become a complete interior.
 
-00:00:33.884 --> 00:00:38.794
-As the camera changes, the four scores on the right track appearance and depth for that view.
+00:01:11.273 --> 00:01:17.901
+Global structure can hide local errors. The kitchen bin is misplaced. Stage lighting washes out the backdrop.
 
-00:00:40.155 --> 00:00:42.637
-Now look inside individual regions.
+00:01:18.131 --> 00:01:23.140
+The coat rack has different hooks. In Florence, a recessed facade becomes a flatter wall.
 
-00:00:42.867 --> 00:00:49.222
-The living room scores highly on surface distance. The dining chair and the pool ladder are harder to reconstruct.
+00:01:24.398 --> 00:01:33.033
+A plausible image can conceal geometric errors. Changing the console material or light changes image similarity while its geometry stays fixed.
 
-00:00:50.572 --> 00:00:54.003
-In the library, both coat racks stand in the target box.
+00:01:33.263 --> 00:01:36.758
+That is why the benchmark measures both appearance and geometry.
 
-00:00:54.233 --> 00:00:56.876
-The reference has pegs halfway down the post.
-
-00:00:56.876 --> 00:00:58.873
-Astra puts its hooks near the top.
-
-00:00:58.873 --> 00:01:01.985
-This region earns just under eleven out of a hundred.
-
-00:01:03.322 --> 00:01:07.926
-Eighty tasks span six scales, from individual objects to city environments.
-
-00:01:08.156 --> 00:01:12.324
-Watch the expert references give way to six different agents’ submissions,
-
-00:01:12.324 --> 00:01:14.745
-each from the same camera as its reference.
-
-00:01:16.113 --> 00:01:20.331
-Explore the inputs, the submissions, and the evidence behind each score.
-
-00:01:20.561 --> 00:01:21.634
-AgentRecBench.
+00:01:38.023 --> 00:01:42.113
+Explore all eighty tasks, their inputs, and their scored submissions.
 
