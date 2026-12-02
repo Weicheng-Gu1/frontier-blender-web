@@ -35,11 +35,9 @@ import CategoryFidelity from './components/CategoryFidelity.astro';
 
 ### From Seeing a World to Building One
 
-What would it take to reconstruct a 3D scene from multi-view images with camera parameters, technical drawings, and a production specification? An agent has to connect what appears in the views to what the drawings constrain—room depth, staircase alignment, hidden partitions, and how a facade relates to the spaces behind it. Then it must turn those relationships into a complete, editable Blender scene anchored in a shared world coordinate system.
+Spatial intelligence in vision-language models (VLMs) has primarily been evaluated through visual question answering. Yet as models gain stronger reasoning, code generation, and tool-use capabilities, VLM-based agents can extend visual understanding to constructing and iteratively refining 3D scenes. Evaluating spatial intelligence therefore requires testing whether heterogeneous visual and dimensional evidence can be integrated into geometrically accurate and spatially consistent representations.
 
-Coding with Blender is no longer new on its own—agents already generate shapes and edit scenes. What makes spatial reconstruction a decisive test of intelligence is synthesizing heterogeneous visual and dimensional evidence, writing Blender code, rendering its own work, spotting structural flaws—such as a wall beside stairs that is too open or a partition blocking cabinetry—and revising the scene itself. Instead of relying on dense visual capture alone, the agent reconciles plans, elevations, sections, and views to build geometry that holds together.
-
-AgentRecBench asks how far today's frontier agents can go. Each task supplies multi-view images with camera poses and intrinsics, production specifications, and technical drawings, requiring the agent to reconstruct the reference faithfully in Blender. Across 80 tasks, we test whether a plausible first impression survives rigorous checks on geometry, appearance, and individual components in shared world coordinates.
+**To address this gap, we introduce AgentRecBench, a benchmark that evaluates VLM agents' spatial intelligence through 3D scene reconstruction from scratch in Blender.** Spanning scenes from individual objects to city-scale environments, it provides a ground-truth-anchored standard for testing whether agents can move beyond passive perception and translate multi-view images and technical drawings into editable 3D worlds with faithful appearance and geometry.
 
 <div className="article-section" id="overview"><span className="sr-only">Overview</span></div>
 
