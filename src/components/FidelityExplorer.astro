@@ -53,29 +53,18 @@ function meanSegment(i:number){
      <span class="scale-mean-value" style={'bottom:'+means[i]+'%'} title={'Mean score '+means[i].toFixed(1)}>{means[i].toFixed(1)}</span>
      {models.map((m,j)=><button type="button" class:list={['score-logo',{'is-selected':j===c.selected}]} style={'bottom:'+c.predictions[j].categoryScore+'%;left:'+slots[i][j]+'%;--series:'+m.color} data-model={j} data-slot={slots[i][j]} aria-pressed={j===c.selected?'true':'false'} aria-label={m.name+', '+c.label+', '+c.predictions[j].categoryScore.toFixed(2)} title={m.name+' · '+c.predictions[j].categoryScore.toFixed(2)}><span class="symbol-slot"></span></button>)}
     </div>
-    <button class="case-title" type="button" data-inspect={i}><span class="scale-heading">{categoryLines[c.category]}</span></button>
+    <div class="case-title"><span class="scale-heading">{categoryLines[c.category]}</span></div>
     <div class="image-label camera-label">Ground truth · {c.predictions[c.selected].view}</div>
     <img class="case-gt" src={c.predictions[c.selected].gt} alt={'Ground truth · '+c.title} width="768" height="576" loading="lazy"/>
-    <button class="inspect-case" type="button" data-inspect={i}>{c.title}</button>
+    <a class="inspect-case" href={url("task/"+c.slug+"/")}>{c.title}</a>
    </div>)}
   </div>
  </div>
  <p class="explorer-note">Each marker shows a model’s average score for one category (0–100). A solid line joins its six scores, and dashed lines lead to the corresponding predictions. The purple line connects the means across {models.length} configurations. Example images illustrate one task per category.</p>
- <div class="detail-heading"><h4 id="pair-title">{cases[0].title}</h4><span id="pair-model">{models[defaults[0]].name}</span><a id="pair-link" href={url(`task/${slugs[0]}/`)}>Task details</a></div>
- <div class="comparison-pair"><figure><img id="detail-gt" src={cases[0].predictions[defaults[0]].gt} alt={`Ground truth: ${titles[0]}`} width="768" height="576" loading="lazy"/><figcaption>Ground truth</figcaption></figure><figure><img id="detail-prediction" src={cases[0].predictions[defaults[0]].image} alt={`${models[defaults[0]].name}: ${titles[0]}`} width="768" height="576" loading="lazy"/><figcaption id="detail-caption">Prediction · task score {cases[0].predictions[defaults[0]].taskScore} · view {cases[0].predictions[defaults[0]].view}</figcaption></figure></div>
- <p class="explorer-note"><a href={url('reconstruction/provenance.json')}>Image provenance</a> · Each example uses one fixed camera for the reference and all {models.length} predictions.</p>
-</section>
+ </section>
 <script>
 document.querySelectorAll<HTMLElement>('.fidelity-explorer').forEach(root=>{
  const cases=JSON.parse(root.dataset.cases!);const models=JSON.parse(root.dataset.models!);
- let inspected=0;
- const detail=()=>{
-  const c=cases[inspected],m=models[c.selected],p=c.predictions[c.selected];
-  root.querySelector('#pair-title')!.textContent=c.title;root.querySelector('#pair-model')!.textContent=m.name;
-  const link=root.querySelector<HTMLAnchorElement>('#pair-link')!;link.href=link.href.replace(/task\/[^/]+\//,`task/${c.slug}/`);
-  for(const [id,src,alt] of [['detail-gt',p.gt,`Ground truth: ${c.title}`],['detail-prediction',p.image,`${m.name}: ${c.title}`]]){const img=root.querySelector<HTMLImageElement>(`#${id}`)!;img.src=src;img.alt=alt;}
-  root.querySelector('#detail-caption')!.textContent=`Prediction · task score ${p.taskScore} · view ${p.view}`;
- };
  const columns=[...root.querySelectorAll<HTMLElement>('.fidelity-column')];
  function connect(col:HTMLElement) {
 const card=col.querySelector('.scale-preview')!.getBoundingClientRect();
@@ -100,10 +89,9 @@ const card=col.querySelector('.scale-preview')!.getBoundingClientRect();
   col.querySelectorAll<HTMLButtonElement>('[data-model]').forEach(b=>{const selected=Number(b.dataset.model)===j;b.classList.toggle('is-selected',selected);b.setAttribute('aria-pressed',String(selected));});
   connect(col);
   root.querySelectorAll<HTMLButtonElement>('[data-all-model]').forEach(b=>b.setAttribute('aria-pressed',String(cases.every((x:{selected:number})=>x.selected===Number(b.dataset.allModel)))));
-  if(i===inspected)detail();
+  
  };
- root.querySelectorAll<HTMLButtonElement>('[data-model]').forEach(b=>{const apply=()=>{const i=Number(b.closest<HTMLElement>('[data-category]')!.dataset.category);inspected=i;select(i,Number(b.dataset.model));};b.addEventListener('mouseenter',apply);b.addEventListener('focus',apply);b.addEventListener('click',apply);});
+ root.querySelectorAll<HTMLButtonElement>('[data-model]').forEach(b=>{const apply=()=>{const i=Number(b.closest<HTMLElement>('[data-category]')!.dataset.category);select(i,Number(b.dataset.model));};b.addEventListener('mouseenter',apply);b.addEventListener('focus',apply);b.addEventListener('click',apply);});
  root.querySelectorAll<HTMLButtonElement>('[data-all-model]').forEach(b=>b.addEventListener('click',()=>cases.forEach((_:unknown,i:number)=>select(i,Number(b.dataset.allModel)))));
- root.querySelectorAll<HTMLButtonElement>('[data-inspect]').forEach(b=>b.addEventListener('click',()=>{inspected=Number(b.dataset.inspect);detail();root.querySelector('.detail-heading')!.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}));
 });
 </script>
